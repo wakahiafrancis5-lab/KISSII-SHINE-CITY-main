@@ -1,0 +1,4 @@
+{% if q.car_type %}<p>Car type: {{ q.get_car_type_display }}</p>{% endif %}
+{% if q.length or q.width %}<p>Size: {{ q.length|default_if_none:"?" }} m × {{ q.width|default_if_none:"?" }} m</p>{% endif %}
+{% if q.weight %}<p>Weight: {{ q.weight }} kg</p>{% endif %}
+{% if q.photo %}<p><a href="{% url 'quotations:photo' q.pk %}" target="_blank"><img src="{% url 'quotations:photo' q.pk %}" alt="Photo sent with quotation {{ q.pk }}" width="240" loading="lazy"></a></p>{% endif %}

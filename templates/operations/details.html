@@ -1,4 +1,4 @@
 <p><strong>{{ job.service.name }}</strong>{% if job.option_name %}: {{ job.option_name }} × {{ job.quantity }}{% endif %}{% if job.area %}, {{ job.area }} m² each{% endif %}<br>
-{{ job.date|date:"D j M Y" }}, {{ job.get_slot_display|lower }} · {{ job.get_status_display }}<br>
+{{ job.date|date:"D j M Y" }}, {{ job.get_slot_display|lower }} · {{ job.get_status_display }}{% if job.stage %} · {{ job.get_stage_display }}{% endif %}<br>
 {{ job.customer.first_name|default:job.customer.username }}{% if job.customer.phone %}, <a href="tel:{{ job.customer.phone }}">{{ job.customer.phone }}</a>{% endif %}<br>{{ job.address }}</p>
 {% if job.notes %}<p>{{ job.notes }}</p>{% endif %}

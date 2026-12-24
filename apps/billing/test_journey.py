@@ -1,8 +1,11 @@
 from datetime import timedelta
+from io import BytesIO
 
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
+from PIL import Image
 
 from apps.accounts.models import User
 from apps.bookings.models import Booking
@@ -10,7 +13,9 @@ from apps.quotations.models import Quotation
 from apps.services.models import Service
 
 
-@override_settings(MPESA_SIMULATE=True)
+@override_settings(MPESA_SIMULATE=True, STORAGES={
+    'default': {'BACKEND': 'django.core.files.storage.InMemoryStorage'},
+    'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'}})
 class JourneyTests(TestCase):
     def test_quote_to_receipt(self):
         customer = User.objects.create_user('cust')
@@ -18,7 +23,11 @@ class JourneyTests(TestCase):
         service = Service.objects.get(slug='carpet')
 
         self.client.force_login(customer)
-        self.client.post(reverse('quotations:request', args=[service.slug]), {'details': 'Two carpets'})
+        data = BytesIO()
+        Image.new('RGB', (20, 20)).save(data, 'PNG')
+        self.client.post(reverse('quotations:request', args=[service.slug]), {
+            'details': 'Two carpets', 'length': '2', 'width': '3',
+            'photo': SimpleUploadedFile('a.png', data.getvalue(), 'image/png')})
         quote = Quotation.objects.get()
 
         self.client.force_login(manager)

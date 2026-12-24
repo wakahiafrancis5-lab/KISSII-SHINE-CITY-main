@@ -17,6 +17,14 @@ class Booking(models.Model):
         MORNING = 'morning', 'Morning'
         AFTERNOON = 'afternoon', 'Afternoon'
 
+    class Stage(models.TextChoices):
+        """Where the item is, for jobs the company collects. Listed in the order they happen."""
+        COLLECTING = 'collecting', 'On the way to collect'
+        COLLECTED = 'collected', 'Item collected'
+        CLEANED = 'cleaned', 'Cleaning completed'
+        DELIVERING = 'delivering', 'Delivery started'
+        DELIVERED = 'delivered', 'Delivered'
+
     TRANSITIONS = {
         'pending': {'confirmed', 'cancelled'},
         'confirmed': {'in_progress', 'cancelled'},
@@ -35,6 +43,7 @@ class Booking(models.Model):
     address = models.CharField(max_length=200)
     notes = models.TextField(blank=True, max_length=1000)
     status = models.CharField(max_length=12, choices=Status.choices, default=Status.PENDING)
+    stage = models.CharField('progress', max_length=12, choices=Stage.choices, blank=True)
     created = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -46,6 +55,15 @@ class Booking(models.Model):
     @property
     def can_cancel(self):
         return 'cancelled' in self.TRANSITIONS.get(self.status, ())
+
+    @property
+    def next_stages(self):
+        """Stages can be skipped (a car washed on site needs no delivery) but never undone."""
+        if self.status not in ('confirmed', 'in_progress', 'completed'):
+            return []
+        values = self.Stage.values
+        done = values.index(self.stage) + 1 if self.stage else 0
+        return list(self.Stage)[done:]
 
     @transaction.atomic
     def move_to(self, status):

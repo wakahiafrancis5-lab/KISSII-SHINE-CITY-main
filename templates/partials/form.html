@@ -1,4 +1,4 @@
-<form method="post" class="card">{% csrf_token %}{{ form.non_field_errors }}
+<form method="post" class="card"{% if form.is_multipart %} enctype="multipart/form-data"{% endif %}>{% csrf_token %}{{ form.non_field_errors }}
 {% for f in form %}<p>{{ f.label_tag }}{{ f }}{% if f.help_text and title == "Create account" %}<small>{{ f.help_text }}</small>{% endif %}{{ f.errors }}</p>{% endfor %}
 {% if seen %}<input type="hidden" name="seen" value="{{ seen }}">{% endif %}
 {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}

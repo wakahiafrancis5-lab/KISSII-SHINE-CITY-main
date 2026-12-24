@@ -1,10 +1,13 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
+from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
+from PIL import Image
 
 from apps.bookings.forms import VisitForm
+from apps.bookings.photos import clean_copy, is_manager
 from apps.services.models import Service
 from .forms import QuotationForm
 from .models import Quotation
@@ -13,13 +16,18 @@ from .models import Quotation
 @login_required
 def request_quote(request, slug):
     service = get_object_or_404(Service, slug=slug, is_active=True)
-    form = QuotationForm(request.POST or None)
+    form = QuotationForm(request.POST or None, request.FILES or None, service=service)
     if form.is_valid():
-        quote = form.save(commit=False)
-        quote.customer, quote.service = request.user, service
-        quote.save()
-        messages.success(request, 'Request received. Your price will appear here.')
-        return redirect('bookings:mine')
+        try:
+            photo = clean_copy(form.cleaned_data['photo'])
+        except (OSError, ValueError, Image.DecompressionBombError):
+            form.add_error('photo', 'That file could not be read as a photo.')
+        else:
+            quote = form.save(commit=False)
+            quote.customer, quote.service, quote.photo = request.user, service, photo
+            quote.save()
+            messages.success(request, 'Request received. Your price will appear here.')
+            return redirect('bookings:mine')
     return render(request, 'quotations/request.html', {'form': form, 'service': service})
 
 
@@ -53,3 +61,14 @@ def decline(request, pk):
         quote.save(update_fields=['status'])
         messages.success(request, 'Quotation declined.')
     return redirect('bookings:mine')
+
+
+@login_required
+def photo(request, pk):
+    """Private: only the customer who sent it and the managers."""
+    quote = get_object_or_404(Quotation, pk=pk)
+    if not quote.photo or not (request.user.pk == quote.customer_id or is_manager(request.user)):
+        raise Http404
+    response = FileResponse(quote.photo.open('rb'), content_type='image/jpeg')
+    response['Cache-Control'] = 'private, max-age=3600'
+    return response

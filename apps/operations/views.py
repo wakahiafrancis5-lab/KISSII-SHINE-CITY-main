@@ -7,14 +7,17 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.db.models import Sum
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.dateparse import parse_date
 from django.views.decorators.http import require_POST
 
 from apps.accounts.forms import RegisterForm
 from apps.accounts.models import User
+from apps.billing.models import Payment
 from apps.bookings.models import Booking
 from apps.core.models import ContactMessage
+from apps.notifications.services import notify
 from apps.quotations.models import Quotation
 from .forms import AssignForm, PriceForm
 
@@ -88,6 +91,25 @@ def booking(request, pk):
     return render(request, 'operations/booking.html', {
         'job': job, 'form': form,
         'moves': [(s, s.label) for s in Booking.Status if s in Booking.TRANSITIONS.get(job.status, ())]})
+
+
+@manager_required
+@require_POST
+def stage(request, pk, stage):
+    with transaction.atomic():
+        job = get_object_or_404(Booking.objects.select_for_update(), pk=pk)
+        if stage not in [s.value for s in job.next_stages]:
+            messages.error(request, 'That update cannot be sent for this booking now.')
+            return redirect('operations:booking', pk=pk)
+        job.stage = stage
+        job.save(update_fields=['stage'])
+        text = f'Booking #{job.pk}: {job.get_stage_display().lower()}.'
+        paid = Payment.objects.filter(invoice__booking=job, status='paid').exists()
+        if stage in ('cleaned', 'delivering') and not paid:
+            text += f' Please prepare to pay KSh {job.total:,.0f}.'
+        notify([job.customer], text, reverse('bookings:mine'), request.user)
+    messages.success(request, 'Customer updated.')
+    return redirect('operations:booking', pk=pk)
 
 
 @login_required

@@ -7,7 +7,8 @@ class QuotationAdmin(admin.ModelAdmin):
     """To price a request: enter the amount and set status to Priced."""
     list_display = ('id', 'customer', 'service', 'amount', 'status', 'created')
     list_filter = ('status',)
-    readonly_fields = ('customer', 'service', 'details', 'booking', 'created')
+    readonly_fields = ('customer', 'service', 'car_type', 'length', 'width', 'weight', 'details', 'booking', 'created')
+    exclude = ('photo',)  # private: viewed on the staff Quotations page
 
     def has_add_permission(self, request):
         return False

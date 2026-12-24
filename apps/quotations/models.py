@@ -1,10 +1,25 @@
+import uuid
+from decimal import Decimal
+
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
 from django.db import models
 
 
+def quote_photo_path(instance, filename):
+    return f'quotes/{uuid.uuid4().hex}.jpg'
+
+
 class Quotation(models.Model):
+    class CarType(models.TextChoices):
+        SALOON = 'saloon', 'Saloon'
+        HATCHBACK = 'hatchback', 'Hatchback'
+        SUV = 'suv', 'SUV'
+        PICKUP = 'pickup', 'Pickup'
+        VAN = 'van', 'Van'
+        OTHER = 'other', 'Other'
+
     class Status(models.TextChoices):
         REQUESTED = 'requested', 'Requested'
         SENT = 'sent', 'Priced'
@@ -14,6 +29,14 @@ class Quotation(models.Model):
     customer = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='quotations')
     service = models.ForeignKey('services.Service', on_delete=models.PROTECT)
     details = models.TextField('what needs cleaning', max_length=1500)
+    car_type = models.CharField(max_length=10, choices=CarType.choices, blank=True)
+    length = models.DecimalField('length (metres)', max_digits=5, decimal_places=2, null=True, blank=True,
+                                 validators=[MinValueValidator(Decimal('0.1'))])
+    width = models.DecimalField('width (metres)', max_digits=5, decimal_places=2, null=True, blank=True,
+                                validators=[MinValueValidator(Decimal('0.1'))])
+    weight = models.DecimalField('weight in kg (optional)', max_digits=6, decimal_places=1, null=True, blank=True,
+                                 validators=[MinValueValidator(Decimal('0.1'))])
+    photo = models.ImageField(upload_to=quote_photo_path, blank=True)
     amount = models.DecimalField('quoted amount (KSh)', max_digits=12, decimal_places=2, null=True, blank=True,
                                  validators=[MinValueValidator(1)])
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.REQUESTED)

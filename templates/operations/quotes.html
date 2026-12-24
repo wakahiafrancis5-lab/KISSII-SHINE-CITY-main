@@ -1,6 +1,6 @@
 {% extends "operations/base.html" %}
 {% block panel %}<h1 class="sm">Quotations</h1>
-{% for q in quotes %}<div class="card"><h3>#{{ q.pk }} {{ q.service.name }} · {{ q.get_status_display }}</h3><p>{{ q.customer.first_name|default:q.customer.username }} {{ q.customer.phone }}</p><p>{{ q.details }}</p>
+{% for q in quotes %}<div class="card"><h3>#{{ q.pk }} {{ q.service.name }} · {{ q.get_status_display }}</h3><p>{{ q.customer.first_name|default:q.customer.username }} {{ q.customer.phone }}</p><p>{{ q.details }}</p>{% include "quotations/item.html" %}
 {% if q.status == "requested" or q.status == "sent" %}<form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ q.pk }}"><label>Price (KSh) <input type="number" name="amount" min="1" step="0.01" value="{{ q.amount|default_if_none:''|stringformat:'s' }}" required></label><button class="btn">Send price</button></form>
 {% else %}<p>KSh {{ q.amount|floatformat:"-2g" }}</p>{% endif %}
 <a class="btn" href="{% url 'quotations:thread' q.pk %}">Messages</a></div>{% empty %}<p>No quotation requests.</p>{% endfor %}{% endblock %}
