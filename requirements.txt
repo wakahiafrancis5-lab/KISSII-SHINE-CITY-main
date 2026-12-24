@@ -3,5 +3,7 @@ dj-database-url>=2,<4
 python-dotenv>=1,<2
 Pillow>=10
 reportlab>=4,<5
+whitenoise>=6,<7
 psycopg[binary]>=3.2,<4
 django-storages[s3]>=1.14,<2
+gunicorn>=23,<24

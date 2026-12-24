@@ -19,6 +19,7 @@ INSTALLED_APPS = [f'django.contrib.{a}' for a in ('admin', 'auth', 'contenttypes
     f'apps.{a}' for a in ('core', 'accounts', 'services', 'bookings', 'quotations', 'operations', 'billing', 'inventory', 'notifications')]
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',  # serves CSS and JS when DEBUG is off
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -52,6 +53,7 @@ USE_I18N = USE_TZ = True
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+WHITENOISE_USE_FINDERS = True  # works even if the host does not run collectstatic
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 STORAGES = {
