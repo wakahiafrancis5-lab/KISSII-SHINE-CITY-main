@@ -52,13 +52,13 @@ def dashboard(request):
                   ('Unread messages', ContactMessage.objects.filter(handled=False).count()),
                   ('Completed jobs', done.count()),
                   ('Completed work (KSh)', f"{done.aggregate(s=Sum('total'))['s'] or 0:,.0f}")],
-        'bookings': live.filter(status='pending').order_by('date', 'slot')})
+        'bookings': live.filter(status='pending').order_by('-pk')})
 
 
 @manager_required
 def bookings(request):
     status = request.GET.get('status', '')
-    qs = jobs_qs().order_by('-date', 'slot')
+    qs = jobs_qs().order_by('-pk')  # newest booking first
     if status in Booking.Status.values:
         qs = qs.filter(status=status)
     return render(request, 'operations/bookings.html', {
