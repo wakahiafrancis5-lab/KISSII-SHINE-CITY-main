@@ -31,18 +31,19 @@ def _thread(request, item, url, about, form_class, **page):
         raise Http404
     request.user.notifications.filter(url=url, read=False).update(read=True)
     form = form_class(request.POST or None)
+    word = 'price request' if about == 'quotation' else about
     if form.is_valid():
         setattr(form.instance, about, item)
         form.instance.sender = request.user
         form.save()
         if request.user.pk == item.customer_id:
             name = request.user.first_name or request.user.username
-            notify(managers(), f'{name} sent a message about {about} #{item.pk}.', url, request.user)
+            notify(managers(), f'{name} sent a message about {word} #{item.pk}.', url, request.user)
         else:
-            notify([item.customer], f'New reply about {about} #{item.pk}.', url, request.user)
+            notify([item.customer], f'New reply about {word} #{item.pk}.', url, request.user)
         return redirect(url)
     return render(request, 'bookings/thread.html', {
-        'item': item, 'form': form, 'staff': staff, 'about': about,
+        'item': item, 'form': form, 'staff': staff, 'about': word,
         'thread': item.messages.select_related('sender'), **page})
 
 
@@ -59,4 +60,4 @@ def quote_thread(request, pk):
     quote = get_object_or_404(Quotation.objects.select_related('service', 'customer'), pk=pk)
     return _thread(request, quote, reverse('quotations:thread', args=[pk]), 'quotation', QuoteMessageForm,
                    summary=f'{quote.service.name}: {quote.details}',
-                   back=reverse('operations:quotes'), back_label='Back to quotations')
+                   back=reverse('operations:quotes'), back_label='Back to price requests')

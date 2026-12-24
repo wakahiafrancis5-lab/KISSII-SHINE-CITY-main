@@ -59,7 +59,7 @@ def quotation_saved(sender, instance, created, raw=False, **kwargs):
     if raw:
         return
     actor = getattr(instance, 'actor', None)
-    name = f'quotation #{instance.pk} ({instance.service.name})'
+    name = f'price request #{instance.pk} ({instance.service.name})'
     old = instance._old or {}
     staff_url = reverse('operations:quotes')
     if created:

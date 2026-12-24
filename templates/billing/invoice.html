@@ -1,15 +1,15 @@
 {% extends "base.html" %}
 {% block title %}{{ invoice.number }} | {{ business.business_name }}{% endblock %}
-{% block content %}<div data-live><section class="wrap"><h1 class="sm">Invoice <span class="nowrap">{{ invoice.number }}</span></h1>
+{% block content %}<div data-live><section class="wrap"><h1 class="sm">Malipo <span class="nowrap">{{ invoice.number }}</span></h1>
 {% for m in messages %}<p role="status" class="ok">{{ m }}</p>{% endfor %}
 <div class="card"><h2>{{ job.service.name }}{% if job.option_name %}: {{ job.option_name }} × {{ job.quantity }}{% endif %}</h2>
 <p>Booking #{{ job.pk }} · {{ job.date|date:"D j M Y" }}, {{ job.get_slot_display|lower }} · {{ job.address }}</p>
 <p><strong>KSh {{ invoice.amount|floatformat:"-2g" }}</strong> ·
-{% if paid %}Paid: {{ paid.get_method_display }}{% elif job.status == "cancelled" %}Booking cancelled{% else %}Unpaid{% endif %}</p>
-<a class="btn" href="{% url 'billing:invoice_pdf' job.pk %}">Download invoice</a>
+{% if paid %}Paid: {{ paid.get_method_display }}{% elif job.status == "cancelled" %}Booking cancelled{% else %}Not paid yet{% endif %}</p>
+<a class="btn" href="{% url 'billing:invoice_pdf' job.pk %}">Download bill</a>
 {% if paid %}<a class="btn" href="{% url 'billing:receipt_pdf' job.pk %}">Download receipt</a>{% endif %}</div>
-{% if can_pay %}<h2>Pay with M-Pesa (test mode)</h2><p>This is a simulation. No prompt is sent and no money is moved.</p>
-<form method="post" class="card">{% csrf_token %}{{ form.as_p }}<button class="btn">Send test request</button></form>{% endif %}
+{% if can_pay %}<h2>Pay with M-Pesa (test mode)</h2><p>This is only a test. No message is sent to your phone and no money is taken.</p>
+<form method="post" class="card">{% csrf_token %}{{ form.as_p }}<button class="btn">Test payment</button></form>{% endif %}
 {% if can_record_cash %}<h2>Cash</h2><form method="post" action="{% url 'billing:cash' job.pk %}">{% csrf_token %}
 <button class="btn">Record KSh {{ invoice.amount|floatformat:"-2g" }} received in cash</button></form>{% endif %}
 </section></div>{% endblock %}

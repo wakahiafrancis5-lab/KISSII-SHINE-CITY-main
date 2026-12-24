@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% load static %}
 {% block title %}Pricing | {{ business.business_name }}{% endblock %}
 {% block content %}
-<section class="wrap faq"><h1>Pricing</h1><p>The final price depends on size and condition. We confirm it with you before work starts. Carpets priced per square metre: length × width in metres. Choose Book on a service to see your total before you confirm.</p>
+<section class="wrap faq"><h1>Prices</h1><p>The price depends on how big and how dirty the item is. We tell you the price before we start. For carpets, we charge by size: length × width in metres. Tap a service, then Book now, to see your total.</p>
 <table>{% for s in services %}<tr><th scope="row"><a href="{{ s.get_absolute_url }}">{{ s.name }}</a><br><small>{{ s.options_note }}</small>{% for o in s.options.all %}{% if o.is_active and o.price is not None %}<br><small>{{ o.name }}: KSh {{ o.price|floatformat:"-2g" }}{% if o.per_sqm %} per m²{% endif %}</small>{% endif %}{% endfor %}</th><td>{% if s.price_from is not None %}From KSh {{ s.price_from|floatformat:"-2g" }}{% else %}Price on request{% endif %}</td></tr>{% endfor %}</table>
-<p><a class="btn" href="{% url 'core:contact' %}">Ask for a price</a></p></section>
+<p><a class="btn" href="{% url 'core:contact' %}">Uliza Bei</a></p></section>
 {% endblock %}

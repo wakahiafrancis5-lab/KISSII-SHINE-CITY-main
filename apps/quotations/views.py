@@ -26,7 +26,7 @@ def request_quote(request, slug):
             quote = form.save(commit=False)
             quote.customer, quote.service, quote.photo = request.user, service, photo
             quote.save()
-            messages.success(request, 'Request received. Your price will appear here.')
+            messages.success(request, 'Asante! We got your request. Your price will show here.')
             return redirect('bookings:mine')
     return render(request, 'quotations/request.html', {'form': form, 'service': service})
 
@@ -46,7 +46,7 @@ def accept(request, pk):
         booking.save()
         quote.status, quote.booking = 'accepted', booking
         quote.save(update_fields=['status', 'booking'])
-        messages.success(request, 'Quotation accepted and visit booked.')
+        messages.success(request, 'Asante! Your visit is booked.')
         return redirect('bookings:mine')
     return render(request, 'quotations/accept.html', {'form': form, 'quote': quote})
 
@@ -59,7 +59,7 @@ def decline(request, pk):
     if quote.status == 'sent':
         quote.status, quote.actor = 'declined', request.user
         quote.save(update_fields=['status'])
-        messages.success(request, 'Quotation declined.')
+        messages.success(request, 'You said no to this price.')
     return redirect('bookings:mine')
 
 

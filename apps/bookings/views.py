@@ -26,7 +26,7 @@ def book(request, slug):
         booking.area, booking.total = form.cleaned_data['area'], form.cleaned_data['total']
         booking.actor = request.user
         booking.save()
-        messages.success(request, 'Booking received. We will confirm it shortly.')
+        messages.success(request, 'Asante! We got your booking. We will confirm soon.')
         return redirect('bookings:mine')
     return render(request, 'bookings/book.html', {
         'form': form, 'service': service, 'prices': {str(o.pk): {'price': float(o.price), 'sqm': o.per_sqm} for o in options}})

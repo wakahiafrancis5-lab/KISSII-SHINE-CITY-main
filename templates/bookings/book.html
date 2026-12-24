@@ -2,6 +2,6 @@
 {% block title %}Book {{ service.name|lower }} | {{ business.business_name }}{% endblock %}
 {% block content %}<section class="wrap split"><div><h1 class="sm">Book {{ service.name|lower }}</h1>
 <p class="price" id="estimate" aria-live="polite">Choose an option to see your price.</p>
-<p>Not listed? <a href="{% url 'quotations:request' service.slug %}">Ask for a quotation</a>.</p></div>
-{% include "partials/form.html" with button="Request booking" %}</section>
+<p>Not listed? <a href="{% url 'quotations:request' service.slug %}">Uliza bei</a>.</p></div>
+{% include "partials/form.html" with button="Send booking" %}</section>
 {{ prices|json_script:"prices" }}{% endblock %}
