@@ -13,6 +13,10 @@ if not SECRET_KEY:
     raise ImproperlyConfigured('Set DJANGO_SECRET_KEY, or DJANGO_DEBUG=True for local work (see .env.example).')
 ALLOWED_HOSTS = os.getenv('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 
+# Lets forms (including the admin login) submit over https on the live domain.
+CSRF_TRUSTED_ORIGINS = ['https://' + ('*' + h.strip() if h.strip().startswith('.') else h.strip())
+                        for h in ALLOWED_HOSTS if h.strip() not in ('', '*', 'localhost', '127.0.0.1')]
+
 # Simulated M-Pesa lets anyone "pay" for free, so it is off outside DEBUG unless switched on.
 MPESA_SIMULATE = os.getenv('MPESA_SIMULATE', str(DEBUG)) == 'True'
 INSTALLED_APPS = [f'django.contrib.{a}' for a in ('admin', 'auth', 'contenttypes', 'sessions', 'messages', 'staticfiles')] + [
