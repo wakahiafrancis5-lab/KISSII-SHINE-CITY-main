@@ -25,7 +25,7 @@ class Service(models.Model):
 
     @property
     def fallback_image(self):
-        return {'sofa': 'images/services/sofa.jpg', 'car': 'images/results/car-interior.jpg', 'carpet': 'images/services/carpet-extraction.jpg'}.get(self.slug, '')
+        return {'sofa': 'images/services/sofa.jpg', 'car': 'images/results/car-interior.jpg', 'carpet': 'images/services/carpet-extraction.jpg', 'mattress': 'images/services/mattress.jpg'}.get(self.slug, '')
 
 
 class ServiceOption(models.Model):
