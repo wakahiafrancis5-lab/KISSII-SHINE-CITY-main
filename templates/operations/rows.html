@@ -1,0 +1,3 @@
+<div class="scroll"><table class="stack"><tr><th>Booking</th><th>When</th><th>Customer</th><th>Team</th><th>Status</th></tr>
+{% for b in bookings %}<tr><th scope="row"><a href="{% url 'operations:booking' b.pk %}">#{{ b.pk }} {{ b.service.name }}</a></th><td data-label="When">{{ b.date|date:"D j M" }}, {{ b.get_slot_display|lower }}</td><td data-label="Customer">{{ b.customer.first_name|default:b.customer.username }}</td><td data-label="Team">{% for c in b.cleaners.all %}{{ c.first_name|default:c.username }} {% empty %}Unassigned{% endfor %}</td><td data-label="Status">{{ b.get_status_display }}</td></tr>
+{% empty %}<tr><td colspan="5">Nothing here.</td></tr>{% endfor %}</table></div>

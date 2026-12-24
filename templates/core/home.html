@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% load static %}
+{% block content %}
+<section class="hero"><div class="wrap split">
+  <div>
+    <h1>{{ business.hero_title }}</h1>
+    <p class="lead">{{ business.hero_text }} Drag across the carpet to see the difference a proper extraction can make.</p>
+    <a class="btn" href="{% url 'core:services' %}">Explore our services</a>
+  </div>
+  <figure>
+    <div class="wipe" style="--pos:50%">
+      <img src="{% static 'images/results/carpet-after.jpg' %}" alt="Carpet after cleaning">
+      <img class="before" src="{% static 'images/results/carpet-before.jpg' %}" alt="Carpet before cleaning, with dark stains">
+      <span class="tag l">Before</span><span class="tag r">After</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+    </div>
+    <figcaption>Illustrative example of carpet cleaning.</figcaption>
+  </figure>
+</div></section>
+
+<section id="services" class="wrap"><h2>What we clean</h2>
+  {% include "partials/cards.html" %}
+</section>
+
+<section id="results" class="dark"><div class="wrap split">
+  <div><h2>From road dust to showroom black</h2>
+  <p>Vehicle interiors collect soil in seams, vents and pedal wells. Detailing works through each surface, not only the ones you see first.</p></div>
+  <figure><img src="{% static 'images/results/car-interior.jpg' %}" alt="Car interior shown dusty on the left and clean on the right" loading="lazy"><figcaption>Illustrative example of interior detailing.</figcaption></figure>
+</div></section>
+
+<section id="process" class="wrap split">
+  <img class="photo" src="{% static 'images/services/carpet-extraction.jpg' %}" alt="Extraction wand lifting dirt from a thick carpet" loading="lazy">
+  <div><h2>How we work</h2>
+  <ol class="steps">
+    <li><h3>Tell us what needs cleaning</h3><p>The item, its size and its condition.</p></li>
+    <li><h3>Agree the price and time</h3><p>You know both before work starts.</p></li>
+    <li><h3>We clean, you check</h3><p>Walk through the result with the team.</p></li>
+  </ol></div>
+</section>
+
+{% if testimonials %}<section class="wrap"><h2>What customers say</h2>{% include "partials/quotes.html" %}</section>{% endif %}
+<section id="faq" class="wrap faq"><h2>Common questions</h2>{% include "partials/faqs.html" %}<p><a href="{% url 'core:faq' %}">All questions</a></p></section>
+{% endblock %}

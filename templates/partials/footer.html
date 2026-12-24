@@ -1,0 +1,8 @@
+<footer><div class="wrap">
+  <p class="brand">{{ business.business_name }}</p>
+  {% if business.phone %}<p><a href="tel:{{ business.phone }}">{{ business.phone }}</a></p>{% endif %}
+  {% if business.email %}<p><a href="mailto:{{ business.email }}">{{ business.email }}</a></p>{% endif %}
+  {% if business.address %}<p>{{ business.address }}</p>{% endif %}
+  {% if business.opening_hours %}<p>{{ business.opening_hours }}</p>{% endif %}
+  <p>© {% now "Y" %} {{ business.business_name }}</p>
+</div></footer>

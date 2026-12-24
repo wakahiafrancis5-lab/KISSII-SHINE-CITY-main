@@ -1,0 +1,4 @@
+{% extends "operations/base.html" %}
+{% block panel %}<h1 class="sm">Messages</h1>
+{% for i in items %}<div class="card"><h3>{{ i.name }} · {{ i.phone }}</h3><p>{{ i.message }}</p><small>{{ i.created|date:"j M Y H:i" }} {{ i.email }}</small>
+{% if not i.handled %}<form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ i.pk }}"><button class="btn">Mark handled</button></form>{% endif %}</div>{% empty %}<p>No messages.</p>{% endfor %}{% endblock %}

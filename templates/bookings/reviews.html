@@ -1,0 +1,7 @@
+
+{% extends "operations/base.html" %}
+{% block panel %}<h1 class="sm">Customer reviews</h1>
+{% for r in reviews %}<div class="card"><h3>{{ r.rating }} out of 5 · #{{ r.booking.pk }} {{ r.booking.service.name }}</h3>
+<p>{{ r.booking.customer.first_name|default:r.booking.customer.username }}: {{ r.comment|default:"(no comment)" }}</p>
+{% if r.comment %}<form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ r.pk }}"><button class="btn">{% if r.testimonial %}Remove from website{% else %}Publish on website{% endif %}</button></form>{% endif %}</div>
+{% empty %}<p>No reviews yet.</p>{% endfor %}{% endblock %}

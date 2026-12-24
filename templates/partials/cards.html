@@ -1,0 +1,6 @@
+{% load static %}<ul class="services">
+{% for s in services %}<li>
+  {% if s.image %}<img class="thumb" src="{{ s.image.url }}" alt="">{% elif s.fallback_image %}<img class="thumb" src="{% static s.fallback_image %}" alt="">{% else %}<div class="thumb blank" aria-hidden="true">{{ s.name }}</div>{% endif %}
+  <h3><a href="{{ s.get_absolute_url }}">{{ s.name }}</a></h3><p>{{ s.summary }}</p><small>{{ s.options_note }}</small>
+</li>{% empty %}<li><p>Our service list is being updated.</p></li>{% endfor %}
+</ul>

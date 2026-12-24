@@ -1,0 +1,1 @@
+{% for f in faqs %}<details><summary>{{ f.question }}</summary>{{ f.answer|linebreaks }}</details>{% empty %}<p>Send us your question on the contact page.</p>{% endfor %}

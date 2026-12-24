@@ -1,0 +1,7 @@
+{% extends "operations/base.html" %}
+{% block panel %}<h1 class="sm">Inventory</h1>
+{% for i in items %}<div class="card"><p><strong>{{ i.name }}</strong>: {{ i.quantity|floatformat:"-2g" }} {{ i.unit }}{% if i.low %} · <strong>Low stock</strong>{% endif %}</p></div>
+{% empty %}<p>No items yet. Add one below.</p>{% endfor %}
+{% if items %}<h2>Add or use stock</h2><form method="post" class="card">{% csrf_token %}{{ stock_form.as_p }}<button class="btn" name="move_stock">Save</button></form>{% endif %}
+<h2>New item</h2><form method="post" class="card">{% csrf_token %}{{ item_form.as_p }}<button class="btn" name="new_item">Add item</button></form>
+{% if movements %}<h2>Recent changes</h2><ul>{% for m in movements %}<li>{{ m.created|date:"j M H:i" }} · {{ m.item.name }} {% if m.change > 0 %}+{% endif %}{{ m.change|floatformat:"-2g" }} · {{ m.user.username }}{% if m.note %} · {{ m.note }}{% endif %}</li>{% endfor %}</ul>{% endif %}{% endblock %}

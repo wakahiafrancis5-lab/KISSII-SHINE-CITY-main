@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Notifications | {{ business.business_name }}{% endblock %}
+{% block content %}<section class="wrap app"><h1 class="sm">Notifications</h1><div data-live>
+{% for n in items %}<a class="card note{% if not n.read %} unread{% endif %}" href="{{ n.url }}">{{ n.text }}<small>{{ n.created|date:"j M Y, H:i" }}</small></a>
+{% empty %}<p>Nothing yet. Updates about your bookings will appear here.</p>{% endfor %}</div></section>{% endblock %}

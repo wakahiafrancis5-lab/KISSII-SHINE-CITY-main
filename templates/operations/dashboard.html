@@ -1,0 +1,4 @@
+{% extends "operations/base.html" %}
+{% block panel %}<h1 class="sm">Overview</h1>
+<div class="stats">{% for label, value in stats %}<div class="card"><strong>{{ value }}</strong>{{ label }}</div>{% endfor %}</div>
+<h2>Waiting to be confirmed</h2>{% include "operations/rows.html" %}{% endblock %}

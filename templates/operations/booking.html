@@ -1,0 +1,9 @@
+{% extends "operations/base.html" %}
+{% block panel %}<h1 class="sm">Booking #{{ job.pk }}</h1>
+{% include "operations/details.html" %}<p>Total: KSh {{ job.total|floatformat:"-2g" }}</p>
+<p><a class="btn" href="{% url 'bookings:thread' job.pk %}">Messages with customer</a></p>
+{% if job.status == "confirmed" or job.status == "in_progress" or job.status == "completed" %}<p><a class="btn" href="{% url 'billing:invoice' job.pk %}">Invoice and payment</a></p>{% endif %}
+{% for value, label in moves %}<form class="inline" method="post" action="{% url 'operations:move' job.pk value %}">{% csrf_token %}<button class="btn">Mark {{ label|lower }}</button></form> {% endfor %}
+<h2>Job photos</h2>{% include "bookings/photos.html" %}{% if job.status != "pending" and job.status != "cancelled" %}{% include "bookings/photo_form.html" %}{% endif %}
+<h2>Assign cleaners</h2><form method="post" class="card checks">{% csrf_token %}{{ form.cleaners.errors }}{{ form.cleaners }}
+{% if not form.fields.cleaners.queryset %}<p>No cleaners yet. <a href="{% url 'operations:team' %}">Add one</a>.</p>{% endif %}<button class="btn">Save team</button></form>{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Staff | {{ business.business_name }}{% endblock %}
+{% block content %}<section class="wrap app">
+<nav class="tabs staff" aria-label="Staff"><a href="{% url 'operations:dashboard' %}">Overview</a><a href="{% url 'operations:bookings' %}">Bookings</a><a href="{% url 'operations:schedule' %}">Schedule</a><a href="{% url 'operations:quotes' %}">Quotations</a><a href="{% url 'operations:inbox' %}">Messages</a><a href="{% url 'bookings:reviews' %}">Reviews</a><a href="{% url 'operations:team' %}">Team</a><a href="{% url 'billing:expenses' %}">Expenses</a><a href="{% url 'inventory:stock' %}">Inventory</a><a href="{% url 'billing:reports' %}">Reports</a>{% if user.is_staff %}<a href="{% url 'admin:index' %}">Services, prices and content</a>{% endif %}</nav>
+{% for m in messages %}<p role="status" class="ok">{{ m }}</p>{% endfor %}
+<div data-live>{% block panel %}{% endblock %}</div></section>{% endblock %}

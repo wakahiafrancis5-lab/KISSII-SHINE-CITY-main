@@ -1,0 +1,2 @@
+
+{% with photos=job.photos.all %}{% if photos %}<div class="photos">{% for p in photos %}<figure><a href="{% url 'bookings:photo' p.pk %}"><img src="{% url 'bookings:photo' p.pk %}" alt="{{ p.get_kind_display }} photo" loading="lazy"></a><figcaption>{{ p.get_kind_display }}</figcaption></figure>{% endfor %}</div>{% endif %}{% endwith %}

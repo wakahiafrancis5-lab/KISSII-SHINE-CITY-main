@@ -1,0 +1,21 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ business.business_name }}{% endblock %}</title>
+<meta name="description" content="Car, sofa, mattress, carpet and upholstery deep cleaning.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% include "partials/nav.html" %}
+<main id="main">{% block content %}{% endblock %}</main>
+{% include "partials/footer.html" %}
+<script src="{% static 'js/main.js' %}" defer></script>
+{% if user.is_authenticated %}<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<div id="live" data-feed="{% url 'notifications:feed' %}" data-last="{{ last_notification }}" hidden></div>
+<script src="{% static 'js/live.js' %}" defer></script>{% endif %}
+</body>
+</html>

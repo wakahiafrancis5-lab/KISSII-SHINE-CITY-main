@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Reset password | {{ business.business_name }}{% endblock %}
+{% block content %}<section class="wrap split"><div><h1 class="sm">Reset password</h1>
+{% if sent %}<p>If that email belongs to an account, a reset link is on its way.</p>
+{% elif complete %}<p>Your password was changed. <a href="{% url 'accounts:login' %}">Log in</a></p>
+{% elif choosing and not validlink %}<p>This link has expired or was already used. <a href="{% url 'accounts:password_reset' %}">Ask for a new one</a></p>
+{% elif choosing %}<p>Choose your new password.</p>
+{% else %}<p>Enter the email on your account.</p>{% endif %}</div>
+{% if form and not sent and not complete %}{% if not choosing or validlink %}{% include "partials/form.html" with button="Continue" %}{% endif %}{% endif %}</section>{% endblock %}

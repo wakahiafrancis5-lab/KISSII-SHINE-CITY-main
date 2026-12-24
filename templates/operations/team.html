@@ -1,0 +1,4 @@
+{% extends "operations/base.html" %}
+{% block panel %}<h1 class="sm">Team</h1>
+<ul>{% for c in cleaners %}<li>{{ c.first_name|default:c.username }} ({{ c.username }}) {{ c.phone }}</li>{% empty %}<li>No cleaners yet.</li>{% endfor %}</ul>
+<h2>Add a cleaner</h2>{% include "partials/form.html" with button="Create cleaner account" %}{% endblock %}

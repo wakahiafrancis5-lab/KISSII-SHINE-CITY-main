@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Messages, {{ about }} #{{ item.pk }} | {{ business.business_name }}{% endblock %}
+{% block content %}<section class="wrap app"><h1 class="sm">{{ about|capfirst }} #{{ item.pk }}</h1>
+<p>{{ summary }}<br>{% if staff %}<a href="{{ back }}">{{ back_label }}</a>{% else %}<a href="{% url 'bookings:mine' %}">Back to my account</a>{% endif %}</p>
+<div data-live class="chat">
+{% for m in thread %}<div class="msg{% if m.sender_id == user.pk %} mine{% endif %}">
+<small>{% if m.sender_id == user.pk %}You{% elif m.sender_id == item.customer_id %}{{ m.sender.first_name|default:m.sender.username }}{% else %}{{ business.business_name }}{% endif %} · {{ m.created|date:"j M, H:i" }}</small>
+<p>{{ m.text|linebreaksbr }}</p></div>
+{% empty %}<p>No messages yet. {% if not staff %}Ask us anything about this {{ about }}.{% endif %}</p>{% endfor %}
+</div>
+<form method="post" class="card">{% csrf_token %}{{ form.as_p }}<button class="btn">Send message</button></form>
+</section>{% endblock %}

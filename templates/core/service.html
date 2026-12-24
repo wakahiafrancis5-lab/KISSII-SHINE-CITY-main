@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}{{ service.name }} | {{ business.business_name }}{% endblock %}
+{% block content %}
+<section class="wrap split">
+<div><h1 class="sm">{{ service.name }}</h1><p class="lead">{{ service.summary }}</p>{{ service.description|linebreaks }}
+<p><strong>Options:</strong> {{ service.options_note }}</p>
+<p class="price">{% if service.price_from is not None %}From KSh {{ service.price_from|floatformat:"-2g" }}{% else %}Price on request{% endif %}</p>
+<a class="btn" href="{% url 'bookings:book' service.slug %}">Book now</a> <a href="{% url 'quotations:request' service.slug %}">Get a quotation</a></p><p><a href="{% url 'core:contact' %}?service={{ service.slug }}">Ask a question</a></div>
+{% if service.image %}<img class="photo" src="{{ service.image.url }}" alt="{{ service.name }}">{% elif service.fallback_image %}<img class="photo" src="{% static service.fallback_image %}" alt="Illustrative example of {{ service.name|lower }}">{% endif %}
+</section>{% if items %}<section class="wrap">{% include "partials/items.html" %}</section>{% endif %}
+{% endblock %}

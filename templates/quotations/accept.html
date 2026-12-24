@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block title %}Accept quotation | {{ business.business_name }}{% endblock %}
+{% block content %}<section class="wrap split"><div><h1 class="sm">Book your visit</h1><p class="lead">{{ quote.service.name }}</p><p class="price">KSh {{ quote.amount|floatformat:"-2g" }}</p></div>
+{% include "partials/form.html" with button="Accept and book" seen=quote.amount|stringformat:"s" %}</section>{% endblock %}

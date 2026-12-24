@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Contact us | {{ business.business_name }}{% endblock %}
+{% block content %}
+<section class="wrap split"><div><h1 class="sm">Contact us</h1><p>Tell us what needs cleaning and where you are.</p>
+{% if business.phone %}<p><a href="tel:{{ business.phone }}">{{ business.phone }}</a></p>{% endif %}{% if business.email %}<p><a href="mailto:{{ business.email }}">{{ business.email }}</a></p>{% endif %}<p>{{ business.address }}</p><p>{{ business.opening_hours }}</p></div>
+<form method="post" class="card">{% csrf_token %}{% for m in messages %}<p role="status" class="ok">{{ m }}</p>{% endfor %}{{ form.non_field_errors }}
+{% for f in form %}{% if f.name == "website" %}<div hidden>{{ f }}{{ f.errors }}</div>{% else %}<p>{{ f.label_tag }}{{ f }}{{ f.errors }}</p>{% endif %}{% endfor %}
+<button class="btn">Send message</button></form></section>
+{% endblock %}

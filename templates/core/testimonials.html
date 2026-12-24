@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Testimonials | {{ business.business_name }}{% endblock %}
+{% block content %}
+<section class="wrap"><h1 class="sm">What customers say</h1>{% include "partials/quotes.html" %}{% if not testimonials %}<p>No testimonials have been published yet. If we have cleaned for you, <a href="{% url 'core:contact' %}">tell us how it went</a>.</p>{% endif %}</section>
+{% endblock %}

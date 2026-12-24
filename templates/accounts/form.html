@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} | {{ business.business_name }}{% endblock %}
+{% block content %}<section class="wrap split"><div><h1 class="sm">{{ title }}</h1>
+{% if title == "Log in" %}<p>New here? <a href="{% url 'accounts:register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create an account</a></p>{% if can_reset %}<p><a href="{% url 'accounts:password_reset' %}">Forgot your password?</a></p>{% endif %}{% else %}<p>Already registered? <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Log in</a></p>{% endif %}</div>
+{% include "partials/form.html" with button=title %}</section>{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}About us | {{ business.business_name }}{% endblock %}
+{% block content %}
+<section class="wrap split"><div><h1 class="sm">About {{ business.business_name }}</h1>{{ business.about|linebreaks }}<a class="btn" href="{% url 'core:contact' %}">Contact us</a></div>
+<img class="photo" src="{% static 'images/services/carpet-extraction.jpg' %}" alt="Carpet extraction in progress"></section>
+{% endblock %}

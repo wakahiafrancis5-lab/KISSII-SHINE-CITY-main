@@ -1,0 +1,8 @@
+{% extends "operations/base.html" %}
+{% block panel %}<h1 class="sm">Reports</h1>
+<form method="get" class="card"><label>From <input type="date" name="from" value="{{ start|date:'Y-m-d' }}"></label>
+<label>To <input type="date" name="to" value="{{ end|date:'Y-m-d' }}"></label> <button class="btn">Show</button></form>
+{% for label, value in stats %}<div class="card"><p>{{ label }}</p><h2>KSh {{ value|floatformat:"-2g" }}</h2></div>{% endfor %}
+<p>Unpaid on confirmed, ongoing and completed bookings (all dates): <strong>KSh {{ unpaid|floatformat:"-2g" }}</strong></p>
+<h2>Completed work by service</h2><ul>{% for r in services %}<li>{{ r.service__name }}: {{ r.jobs }} job{{ r.jobs|pluralize }}, KSh {{ r.value|floatformat:"-2g" }}</li>{% empty %}<li>No completed jobs in this period.</li>{% endfor %}</ul>
+<h2>Expenses by category</h2><ul>{% for label, value in categories %}<li>{{ label }}: KSh {{ value|floatformat:"-2g" }}</li>{% empty %}<li>No expenses in this period.</li>{% endfor %}</ul>{% endblock %}

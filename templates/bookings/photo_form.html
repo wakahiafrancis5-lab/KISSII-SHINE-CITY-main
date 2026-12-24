@@ -1,0 +1,4 @@
+
+<form method="post" enctype="multipart/form-data" action="{% url 'bookings:photo_upload' job.pk %}">{% csrf_token %}
+<label>Photo type <select name="kind"><option value="before">Before</option><option value="after">After</option></select></label>
+<label>Photo <input type="file" name="image" accept="image/*" required></label> <button class="btn">Add photo</button></form>

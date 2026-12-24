@@ -1,0 +1,4 @@
+{% extends "operations/base.html" %}
+{% block panel %}<h1 class="sm">Schedule</h1>
+<nav class="tabs"><a href="?from={{ previous|date:'Y-m-d' }}">Previous week</a><a href="?">This week</a><a href="?from={{ next|date:'Y-m-d' }}">Next week</a></nav>
+{% for day, bookings in days %}<h3>{{ day|date:"l j F" }}</h3>{% if bookings %}{% include "operations/rows.html" %}{% else %}<p>No visits.</p>{% endif %}{% endfor %}{% endblock %}

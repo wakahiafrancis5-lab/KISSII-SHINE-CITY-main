@@ -1,0 +1,6 @@
+{% extends "operations/base.html" %}
+{% block panel %}<h1 class="sm">Expenses</h1>
+<form method="post" class="card">{% csrf_token %}{{ form.as_p }}<button class="btn">Record expense</button></form>
+{% for e in items %}<div class="card"><p><strong>KSh {{ e.amount|floatformat:"-2g" }}</strong> · {{ e.description }}</p>
+<p>{{ e.date|date:"j M Y" }} · {{ e.get_category_display }} · {{ e.recorded_by.username }}</p></div>
+{% empty %}<p>No expenses recorded.</p>{% endfor %}{% endblock %}

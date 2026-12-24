@@ -1,0 +1,1 @@
+{% for i in items %}<figure class="pair"><div><img src="{{ i.before.url }}" alt="Before: {{ i.caption }}" loading="lazy"><img src="{{ i.after.url }}" alt="After: {{ i.caption }}" loading="lazy"></div><figcaption>{{ i.caption }} (before, then after)</figcaption></figure>{% endfor %}

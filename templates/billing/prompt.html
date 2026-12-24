@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Test payment | {{ business.business_name }}{% endblock %}
+{% block content %}<section class="wrap"><h1 class="sm">Simulated phone prompt</h1>
+<div class="card"><p>Pay KSh {{ payment.amount|floatformat:"-2g" }} to {{ business.business_name }} from {{ payment.phone }}?</p>
+<p>Test mode: no PIN is needed and no money is moved.</p>
+<form method="post">{% csrf_token %}<button class="btn" name="decision" value="approve">Approve</button>
+<button class="btn" name="decision" value="decline">Decline</button></form></div></section>{% endblock %}

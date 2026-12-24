@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}My jobs | {{ business.business_name }}{% endblock %}
+{% block content %}<section class="wrap"><h1 class="sm">My jobs</h1>
+{% for m in messages %}<p role="status" class="ok">{{ m }}</p>{% endfor %}
+<div data-live>{% for job in bookings %}<div class="card">{% include "operations/details.html" %}
+{% include "bookings/photos.html" %}
+{% include "bookings/photo_form.html" %}<p><small>Add the after photos before you mark the job completed.</small></p>
+{% if job.status == "confirmed" %}<form method="post" action="{% url 'operations:move' job.pk 'in_progress' %}">{% csrf_token %}<button class="btn">Start job</button></form>
+{% else %}<form method="post" action="{% url 'operations:move' job.pk 'completed' %}">{% csrf_token %}<button class="btn">Mark completed</button></form>{% endif %}</div>
+{% empty %}<p>No jobs assigned to you right now.</p>{% endfor %}</div></section>{% endblock %}

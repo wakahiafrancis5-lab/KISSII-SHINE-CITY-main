@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}My account | {{ business.business_name }}{% endblock %}
+{% block content %}<section class="wrap app"><h1 class="sm">My account</h1>
+{% for m in messages %}<p role="status" class="ok">{{ m }}</p>{% endfor %}
+<p><a class="btn" href="{% url 'core:services' %}">Book a service</a></p>
+<div data-live><h2>Bookings</h2>
+{% for b in bookings %}<div class="card"><h3>#{{ b.pk }} {{ b.service.name }}{% if b.option_name %}: {{ b.option_name }} × {{ b.quantity }}{% endif %}</h3>
+<p>{{ b.date|date:"D j M Y" }}, {{ b.get_slot_display|lower }} · KSh {{ b.total|floatformat:"-2g" }} · <strong>{{ b.get_status_display }}</strong></p>
+{% if b.status == "confirmed" or b.status == "in_progress" or b.status == "completed" %}<a class="btn" href="{% url 'billing:invoice' b.pk %}">Invoice and payment</a>{% endif %}
+<a class="btn" href="{% url 'bookings:thread' b.pk %}">Messages</a>
+{% include "bookings/photos.html" with job=b %}
+{% if b.status == "completed" %}{% if b.review %}<p>Your rating: {{ b.review.rating }} out of 5. Thank you.</p>
+{% else %}<form method="post" action="{% url 'bookings:review' b.pk %}">{% csrf_token %}
+<label>Rating <select name="rating" required><option value="">Choose</option><option value="5">5, excellent</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1, poor</option></select></label>
+<label>Comment <textarea name="comment" maxlength="500" rows="3"></textarea></label>
+<p><small>We may show your comment and first name on our website.</small></p><button class="btn">Send review</button></form>{% endif %}{% endif %}
+{% if b.can_cancel %}<form method="post" action="{% url 'bookings:cancel' b.pk %}">{% csrf_token %}<button class="btn">Cancel booking</button></form>{% endif %}</div>
+{% empty %}<p>No bookings yet.</p>{% endfor %}
+<h2>Quotations</h2>
+{% for q in quotations %}<div class="card"><h3>#{{ q.pk }} {{ q.service.name }}</h3><p>{{ q.details }}</p>
+<p><strong>{{ q.get_status_display }}</strong>{% if q.status != "requested" %} · KSh {{ q.amount|floatformat:"-2g" }}{% endif %}</p>
+{% if q.status == "sent" %}<a class="btn" href="{% url 'quotations:accept' q.pk %}">Accept</a>
+<form method="post" action="{% url 'quotations:decline' q.pk %}">{% csrf_token %}<button class="btn">Decline</button></form>{% endif %}
+<a class="btn" href="{% url 'quotations:thread' q.pk %}">Messages</a></div>
+{% empty %}<p>No quotation requests yet.</p>{% endfor %}</div>
+</section>{% endblock %}
