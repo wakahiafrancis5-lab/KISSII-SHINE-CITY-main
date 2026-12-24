@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}My account | {{ business.business_name }}{% endblock %}
-{% block content %}<section class="wrap app"><h1 class="sm">Karibu! My account</h1>
+{% block content %}<section class="wrap app"><h1 class="sm">My account</h1>
 {% for m in messages %}<p role="status" class="ok">{{ m }}</p>{% endfor %}
 <p><a class="btn" href="{% url 'core:services' %}">Book a service</a></p>
 <div data-live><h2>Bookings</h2>
